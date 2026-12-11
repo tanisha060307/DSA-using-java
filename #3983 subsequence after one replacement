@@ -1,0 +1,35 @@
+
+class Solution {
+    public boolean canMakeSubsequence(String s, String t) {
+
+        int n = s.length();
+        int m = t.length();
+
+        if (n > m) return false;
+
+        int a = 0;
+        int b = 0;
+
+        for (int j = 0; j < m; j++) {
+
+            char ch = t.charAt(j);
+
+            int nextB = b;
+
+            // Check normal matching
+            if (b < n && ch == s.charAt(b)) {
+                nextB = b + 1;
+            }
+
+            // Choose the maximum progress
+            b = Math.max(a + 1, nextB);
+
+            // Matching without replacement
+            if (a < n && ch == s.charAt(a)) {
+                a++;
+            }
+        }
+
+        return b >= n;
+    }
+}
