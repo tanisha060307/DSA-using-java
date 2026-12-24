@@ -1,0 +1,20 @@
+# Write your MySQL query statement below
+-- Find employees who earn more than their managers.
+
+SELECT e.name AS Employee
+-- Select employee names and rename the output column as Employee.
+
+FROM Employee e
+-- e is the alias for the Employee table (employee records).
+
+JOIN Employee m
+-- Join the same Employee table again.
+-- m represents the manager's records.
+
+ON e.managerId = m.id
+-- Match each employee's managerId with the manager's id.
+-- This identifies who manages whom.
+
+WHERE e.salary > m.salary;
+-- Compare salaries.
+-- Return only employees whose salary is greater than their manager's salary.
